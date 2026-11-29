@@ -20,11 +20,15 @@
 <meta property="og:title" content="An alarm that checks if you are still awake – how it works">
 <meta property="og:description" content="A wake check asks at an interval whether you are still awake and only sounds an alarm if you do not answer. How it differs from a normal alarm, and when it helps.">
 <meta property="og:url" content="https://nicedevelopments.github.io/stay-awake/guides/alarm-that-checks-if-you-are-awake/">
-<meta property="og:image" content="https://nicedevelopments.github.io/stay-awake/img/icon-512.png">
+<meta property="og:image" content="https://nicedevelopments.github.io/stay-awake/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stay Awake">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="/stay-awake/img/icon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/stay-awake/img/icon-180.png">
-<link rel="stylesheet" href="/stay-awake/css/site.css?v=e58147ff">
+<link rel="stylesheet" href="/stay-awake/css/site.css?v=3eee0a6b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "An alarm that checks if you are still awake", "description": "A wake check asks at an interval whether you are still awake and only sounds an alarm if you do not answer. How it differs from a normal alarm, and when it helps.", "inLanguage": "en", "dateModified": "2026-11-21", "datePublished": "2026-11-21", "url": "https://nicedevelopments.github.io/stay-awake/guides/alarm-that-checks-if-you-are-awake/", "mainEntityOfPage": "https://nicedevelopments.github.io/stay-awake/guides/alarm-that-checks-if-you-are-awake/", "image": "https://nicedevelopments.github.io/stay-awake/img/en-check.webp", "author": {"@type": "Organization", "name": "Nice Developments"}, "publisher": {"@type": "Organization", "name": "Nice Developments", "logo": {"@type": "ImageObject", "url": "https://nicedevelopments.github.io/stay-awake/img/icon-512.png"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Stay Awake", "item": "https://nicedevelopments.github.io/stay-awake/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://nicedevelopments.github.io/stay-awake/guides/"}, {"@type": "ListItem", "position": 3, "name": "An alarm that checks if you are still awake", "item": "https://nicedevelopments.github.io/stay-awake/guides/alarm-that-checks-if-you-are-awake/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a wake check app detect when I fall asleep?", "acceptedAnswer": {"@type": "Answer", "text": "No. Stay Awake does not use the camera or the microphone and measures nothing about you. It asks, and gets loud if no answer comes."}}, {"@type": "Question", "name": "What if I confirm by accident?", "acceptedAnswer": {"@type": "Answer", "text": "A single jolt does not count as a shake – it takes a deliberate shake with at least two movements. You can also adjust the shake sensitivity in Settings."}}, {"@type": "Question", "name": "Can I confirm before the question comes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Stay Awake you can confirm at any time; the interval then starts over from that moment."}}]}</script>
@@ -52,6 +56,35 @@
       <section class="app-box" aria-labelledby="app-h"><div class="app-box__text"><p class="kicker">With the app</p><h2 id="app-h">Stay Awake is a wake check</h2><ol class="steps"><li><strong>0 seconds:</strong> the screen asks “Are you still awake?” – over the lock screen too.</li><li><strong>10 seconds:</strong> vibration.</li><li><strong>20 seconds:</strong> alarm with your phone’s alarm sound.</li></ol><p>Confirm with the big Yes button or – if you enable it in Settings – by shaking, flipping the phone or a volume button. Then the full interval starts again.</p><p class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.nicedevelopments.stayawake&amp;hl=en">Get it on Google Play</a><span class="cta__note">Free for Android · no account</span></p></div><div class="app-box__shot"><figure class="phone"><img src="/stay-awake/img/en-check.webp" width="220" height="466" alt="Check screen: Are you still awake?, or shake the phone, large Yes button, End session." decoding="async" loading="lazy"></figure></div></section>
       <h2 id="faq">Questions and answers</h2>
       <div class="faq"><details><summary>Does a wake check app detect when I fall asleep?</summary><div class="answer"><p>No. Stay Awake does not use the camera or the microphone and measures nothing about you. It asks, and gets loud if no answer comes.</p></div></details><details><summary>What if I confirm by accident?</summary><div class="answer"><p>A single jolt does not count as a shake – it takes a deliberate shake with at least two movements. You can also adjust the shake sensitivity in Settings.</p></div></details><details><summary>Can I confirm before the question comes?</summary><div class="answer"><p>Yes. In Stay Awake you can confirm at any time; the interval then starts over from that moment.</p></div></details></div>
+      <div class="share" data-title="An alarm that checks if you are still awake" data-url="https://nicedevelopments.github.io/stay-awake/guides/alarm-that-checks-if-you-are-awake/" data-done="Link copied" hidden>
+        <button type="button" class="btn btn--ghost share__btn">Share</button>
+        <span class="share__note" role="status" aria-live="polite"></span>
+      </div>
+      <script>
+      (function () {
+        var box = document.currentScript.previousElementSibling, n = navigator;
+        if (!box || !(n.share || (n.clipboard && n.clipboard.writeText))) return;
+        var note = box.querySelector(".share__note");
+        box.hidden = false;
+        box.querySelector("button").addEventListener("click", function () {
+          var d = box.dataset;
+          if (n.share) { n.share({ title: d.title, url: d.url }).catch(function () {}); return; }
+          function ok() {
+            note.textContent = d.done;
+            setTimeout(function () { note.textContent = ""; }, 3000);
+          }
+          function alt() {
+            var ta = document.createElement("textarea"), done = false;
+            ta.value = d.url; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { done = document.execCommand("copy"); } catch (x) {}
+            document.body.removeChild(ta);
+            if (done) ok(); else note.textContent = d.url;
+          }
+          n.clipboard.writeText(d.url).then(ok, alt);
+        });
+      })();
+      </script>
       <h2>More guides</h2>
       <ul class="related"><li><a href="/stay-awake/guides/how-to-stay-awake-on-night-shift/">How to stay awake on a night shift</a></li><li><a href="/stay-awake/guides/how-to-stay-awake-while-studying/">How to stay awake while studying at night</a></li><li><a href="/stay-awake/guides/how-to-stay-awake-all-night/">How to stay awake all night</a></li><li><a href="/stay-awake/guides/how-to-stay-awake-without-caffeine/">How to stay awake without caffeine</a></li><li><a href="/stay-awake/guides/alarm-every-30-minutes-android/">How to set an alarm every 30 minutes on Android</a></li><li><a href="/stay-awake/guides/android-alarm-not-going-off/">Android alarm not going off? 7 causes and fixes</a></li><li><a href="/stay-awake/guides/interval-alarm-android/">Interval alarm on Android: every 10 or 15 minutes, or every hour</a></li><li><a href="/stay-awake/guides/how-to-stay-awake-after-alarm/">How to stay awake after your alarm goes off</a></li></ul>
     </div>

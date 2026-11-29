@@ -139,6 +139,14 @@ a:hover { color: var(--text); }
 .btn:hover, .btn:focus-visible { color: var(--on-accent); box-shadow: 0 0 40px rgba(244, 183, 64, .55); }
 .cta__note { color: var(--text-3); font-size: .92rem; }
 
+/* Teilen-Knopf unter den Anleitungen: dezent, nur Umriss */
+.btn--ghost { background: transparent; color: var(--accent-ink); border: 1.5px solid var(--accent-ink); box-shadow: none;
+  font-size: .95rem; padding: .6rem 1.3rem; cursor: pointer; font-family: inherit; }
+.btn--ghost:hover, .btn--ghost:focus-visible { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 2rem 0 1rem; }
+.share[hidden] { display: none; }
+.share__note { color: var(--text-3); font-size: .92rem; }
+
 /* ------------------------------------------------------------ Telefon */
 
 .phone { margin: 0; }

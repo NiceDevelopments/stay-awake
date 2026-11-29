@@ -123,12 +123,63 @@ def inline(s: str) -> str:
     return re.sub(r"\[([^\]]+)\]\((/[^)\s]*)\)", lambda m: f'<a href="{BASE}{m.group(2)}">{m.group(1)}</a>', s)
 
 
+# Vorschaubild fuer geteilte Links (1200x630, aus store/product-hunt/PH1.png zugeschnitten, 29.11.2026)
+OG_SIZE = '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+
+# Teilen-Knopf (Vorgabe App-Marketing/teilen-knopf-vorgabe.md, 29.11.2026): Web Share, sonst Link kopieren.
+# Ohne JS bleibt der Knopf verborgen. Keine Fremd-Skripte, keine Logos, URL = kanonische Adresse.
+SHARE = {
+    "en": ("Share", "Link copied"),
+    "de": ("Teilen", "Link kopiert"),
+    "es": ("Compartir", "Enlace copiado"),
+    "fr": ("Partager", "Lien copié"),
+    "pt": ("Compartilhar", "Link copiado"),
+    "tr": ("Paylaş", "Bağlantı kopyalandı"),
+    "ja": ("共有", "リンクをコピーしました"),
+    "pl": ("Udostępnij", "Link skopiowany"),
+    "id": ("Bagikan", "Tautan disalin"),
+}
+
+
+def share_button(code: str, title: str, url: str) -> str:
+    label, done = SHARE[code]
+    return f"""<div class="share" data-title="{e(title)}" data-url="{e(url)}" data-done="{e(done)}" hidden>
+        <button type="button" class="btn btn--ghost share__btn">{e(label)}</button>
+        <span class="share__note" role="status" aria-live="polite"></span>
+      </div>
+      <script>
+      (function () {{
+        var box = document.currentScript.previousElementSibling, n = navigator;
+        if (!box || !(n.share || (n.clipboard && n.clipboard.writeText))) return;
+        var note = box.querySelector(".share__note");
+        box.hidden = false;
+        box.querySelector("button").addEventListener("click", function () {{
+          var d = box.dataset;
+          if (n.share) {{ n.share({{ title: d.title, url: d.url }}).catch(function () {{}}); return; }}
+          function ok() {{
+            note.textContent = d.done;
+            setTimeout(function () {{ note.textContent = ""; }}, 3000);
+          }}
+          function alt() {{
+            var ta = document.createElement("textarea"), done = false;
+            ta.value = d.url; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try {{ done = document.execCommand("copy"); }} catch (x) {{}}
+            document.body.removeChild(ta);
+            if (done) ok(); else note.textContent = d.url;
+          }}
+          n.clipboard.writeText(d.url).then(ok, alt);
+        }});
+      }})();
+      </script>"""
+
+
 def ld(data: dict) -> str:
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
 
 
 def head(code: str, path: str, title: str, desc: str, alts: dict[str, str], extra: str = "",
-         og_type: str = "website", og_image: str = "/img/icon-512.png") -> str:
+         og_type: str = "website", og_image: str = "/img/og.jpg") -> str:
     canon = abs_url(path)
     links = "".join(f'<link rel="alternate" hreflang="{c}" href="{abs_url(p)}">\n' for c, p in alts.items())
     if "en" in alts:
@@ -153,6 +204,8 @@ def head(code: str, path: str, title: str, desc: str, alts: dict[str, str], extr
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{abs_url(og_image)}">
+{OG_SIZE if og_image == "/img/og.jpg" else ""}<meta property="og:image:alt" content="{e(C[code]['app_name'])}">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="{C[code]['og_locale']}">
 <link rel="icon" href="{href('/img/icon-48.png')}" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="{href('/img/icon-180.png')}">
@@ -455,6 +508,7 @@ def guide_page(code: str, g: dict) -> str:
       {app_html}
       <h2 id="faq">{e(u['faq'])}</h2>
       {faq_block(g['faq'])}
+      {share_button(code, g['h1'], abs_url(path))}
       <h2>{e(u['more_guides'])}</h2>
       <ul class="related">{others}</ul>
     </div>
