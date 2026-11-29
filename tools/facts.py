@@ -23,8 +23,8 @@ FACTS = {
 # Preis und Gratisumfang (in jeder Sprache als Satz übersetzt, Inhalt hier festgelegt):
 # - Alles, was wach hält, ist gratis (Checks, Vibration, Alarm, Zeitpläne, Verlässlichkeit).
 # - Gratis zeigt ein kleines Banner auf den normalen Bildschirmen, nie im Check und nie beim Alarm.
-# - „Stay Awake Pro“ entfernt das Banner: Monatsabo oder Einmalkauf; Preis nur in Google Play.
-PRICE_MODEL = "free + banner; Pro = monthly subscription or one-time purchase (removes banner)"
+# - „Stay Awake Pro“ entfernt das Banner: nur Einmalkauf, kein Abo (seit vc11, 29.11.2026); Preis nur in Google Play.
+PRICE_MODEL = "free + banner; Pro = one-time purchase only, no subscription (removes banner)"
 
 
 def fill(text: str) -> str:
