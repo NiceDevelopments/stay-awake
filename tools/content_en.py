@@ -358,8 +358,10 @@ C = {
             "h1": "How to set an alarm every 30 minutes on Android",
             "teaser": "Several alarms, a restarted timer or an interval alarm – three ways.",
             "answer": "The clock apps on most Android phones repeat an alarm only **by weekday**, not every X minutes. You have three options: **create several alarms**, **restart a timer** each time, or use an **interval alarm app**.",
-            "updated": "2026-11-21",
-            "updated_label": "21 November 2026",
+            "hint": "**Instead of 16 alarms for one night:** Stay Awake asks every 30 minutes whether you are still awake. It rings only if you don’t answer.",
+            "published": "2026-11-21",
+            "updated": "2026-12-25",
+            "updated_label": "25 December 2026",
             "sections": [
                 ["several", "Option 1: several alarms", [
                     "Create one alarm for every half hour in the clock app. For one evening that is fine; for a whole night it gets long:",
@@ -543,8 +545,10 @@ C["guides"] += [
         "h1": "Interval alarm on Android: every 10 or 15 minutes, or every hour",
         "teaser": "Every hour with the clock app, shorter intervals with a timer or an app.",
         "answer": "An **interval alarm** (or repeating alarm) rings every few minutes or every hour instead of once at a set time. The clock apps on most Android phones have no setting for that – they repeat by **weekday**. Which workaround fits depends on the interval: for **every hour or longer**, a handful of single alarms does the job; for **every 10 or 15 minutes** you need a timer you restart or an **interval alarm app**.",
-        "updated": "2026-11-24",
-        "updated_label": "24 November 2026",
+        "hint": "**Set the interval once:** Stay Awake repeats at any interval from one minute to twelve hours. It first asks whether you are still awake and rings only if you don’t answer.",
+        "published": "2026-11-24",
+        "updated": "2026-12-25",
+        "updated_label": "25 December 2026",
         "sections": [
             ["which", "Which way fits which interval", [
                 "Without an app you need one alarm per ring. Counted for eight hours:",

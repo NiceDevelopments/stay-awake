@@ -358,8 +358,10 @@ C = {
             "h1": "Wecker alle 30 Minuten auf Android",
             "teaser": "Mehrere Wecker, ein Timer oder ein Intervall-Wecker – drei Wege.",
             "answer": "Die Uhr-Apps der meisten Android-Telefone wiederholen einen Wecker nur **nach Wochentagen**, nicht alle X Minuten. Du hast drei Möglichkeiten: **mehrere Wecker anlegen**, **einen Timer jedes Mal neu starten** oder eine **Intervall-Wecker-App** nutzen.",
-            "updated": "2026-11-21",
-            "updated_label": "21. November 2026",
+            "hint": "**Statt 16 Weckern für eine Nacht:** Stay Awake fragt alle 30 Minuten, ob du noch wach bist. Es klingelt nur, wenn du nicht antwortest.",
+            "published": "2026-11-21",
+            "updated": "2026-12-25",
+            "updated_label": "25. Dezember 2026",
             "sections": [
                 ["mehrere", "Weg 1: mehrere Wecker", [
                     "Leg in der Uhr-App für jede halbe Stunde einen eigenen Wecker an. Für einen Abend geht das, für eine ganze Nacht wird es lang:",
@@ -542,8 +544,10 @@ C["guides"] += [
         "h1": "Intervall-Wecker für Android: alle 10 oder 15 Minuten, jede Stunde",
         "teaser": "Jede Stunde mit der Uhr-App, kürzere Intervalle mit Timer oder App.",
         "answer": "Ein **Intervall-Wecker** klingelt alle paar Minuten oder jede Stunde statt einmal zu einer festen Uhrzeit. Die Uhr-Apps der meisten Android-Handys haben dafür keine Einstellung – sie wiederholen nur **nach Wochentagen**. Welcher Umweg passt, hängt vom Intervall ab: Für **jede Stunde oder seltener** reichen ein paar einzelne Wecker; für **alle 10 oder 15 Minuten** brauchst du einen Timer, den du neu startest, oder eine **Intervall-Wecker-App**.",
-        "updated": "2026-11-24",
-        "updated_label": "24. November 2026",
+        "hint": "**Den Abstand nur einmal einstellen:** Stay Awake meldet sich in jedem Abstand von einer Minute bis zwölf Stunden. Es fragt erst, ob du noch wach bist, und klingelt nur, wenn du nicht antwortest.",
+        "published": "2026-11-24",
+        "updated": "2026-12-25",
+        "updated_label": "25. Dezember 2026",
         "sections": [
             ["welcher-weg", "Welcher Weg zu welchem Intervall passt", [
                 "Ohne App brauchst du für jedes Klingeln einen eigenen Wecker. Gerechnet auf acht Stunden:",

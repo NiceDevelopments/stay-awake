@@ -475,6 +475,10 @@ def guide_page(code: str, g: dict) -> str:
     toc = "".join(f'<li><a href="#{sid}">{e(h)}</a></li>' for sid, h, _ in g["sections"])
     secs = "".join(f'<h2 id="{sid}">{e(h)}</h2>' + "".join(block(code, b) for b in blocks)
                    for sid, h, blocks in g["sections"])
+    # Kurzer Store-Hinweis direkt hinter der Antwort (SEO-Analyse 25.12.2026), nur wo "hint" gesetzt ist
+    hint_html = (f'<aside class="note"><p>{inline(g["hint"])}</p><p class="cta">'
+                 f'<a class="btn btn--ghost" href="{e(play_url(code))}">{e(u["play_cta"])}</a>'
+                 f'<span class="cta__note">{e(u["play_note"])}</span></p></aside>\n      ') if g.get("hint") else ""
     app = g["app"]
     app_html = (f'<section class="app-box" aria-labelledby="app-h"><div class="app-box__text">'
                 f'<p class="kicker">{e(u["with_app"])}</p><h2 id="app-h">{e(app["h2"])}</h2>'
@@ -490,7 +494,7 @@ def guide_page(code: str, g: dict) -> str:
         {"@type": "ListItem", "position": 3, "name": g["h1"], "item": abs_url(path)}]})
     article = ld({"@context": "https://schema.org", "@type": "Article", "headline": g["h1"],
                   "description": g["desc"], "inLanguage": code, "dateModified": g["updated"],
-                  "datePublished": g["updated"], "url": abs_url(path), "mainEntityOfPage": abs_url(path),
+                  "datePublished": g.get("published", g["updated"]), "url": abs_url(path), "mainEntityOfPage": abs_url(path),
                   "image": abs_url("/img/" + app["shot"]),
                   "author": {"@type": "Organization", "name": "Nice Developments"},
                   "publisher": {"@type": "Organization", "name": "Nice Developments",
@@ -502,7 +506,7 @@ def guide_page(code: str, g: dict) -> str:
       <nav class="crumbs" aria-label="{e(u['crumbs'])}"><a href="{href(home_path(code))}">{e(c['app_name'])}</a> / <a href="{href(guides_path(code))}">{e(u['guides'])}</a></nav>
       <h1>{e(g['h1'])}</h1>
       <p class="lead answer">{inline(g['answer'])}</p>
-      <p class="stand">{e(u['updated'])} {e(g['updated_label'])}</p>
+      {hint_html}<p class="stand">{e(u['updated'])} {e(g['updated_label'])}</p>
       <nav class="toc" aria-label="{e(u['toc'])}"><p>{e(u['toc'])}</p><ol>{toc}<li><a href="#faq">{e(u['faq'])}</a></li></ol></nav>
       {secs}
       {app_html}
