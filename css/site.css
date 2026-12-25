@@ -89,7 +89,7 @@ header.site .wrap {
 }
 .brand img { border-radius: 8px; }
 .brand span { color: var(--accent-ink); }
-nav.site { display: flex; gap: 1.2rem; }
+nav.site { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
 nav.site a { color: var(--text-2); text-decoration: none; font-size: .95rem; padding: .35rem 0; }
 nav.site a:hover, nav.site a:focus-visible, nav.site a[aria-current] { color: var(--text); text-decoration: underline; text-underline-offset: .3em; }
 
@@ -192,7 +192,7 @@ a:hover { color: var(--text); }
 .live__bar { top: 98.6%; left: 37% !important; right: 37% !important; height: .9cqw; border-radius: 9px; background: #E8ECF7; }
 @media (prefers-reduced-motion: reduce) { .live__glow { animation: none; opacity: .5; } .live__arc { transition: none; } }
 
-.hero { padding: 1.5rem 0 1rem; }
+.hero { padding: 1.5rem 0 1rem; overflow-x: clip; } /* Schein (.halo) ragt sonst am Handy ueber den Rand */
 .hero__grid { display: grid; gap: 2.5rem; align-items: center; }
 .hero__shot { position: relative; justify-self: center; }
 .hero__shot .phone { position: relative; z-index: 1; }
@@ -383,6 +383,7 @@ address { font-style: normal; color: var(--text-2); }
   body { font-size: 16px; }
   .lead { font-size: 1.07rem; }
   .esc__t { font-size: 2.2rem; }
+  nav.site { column-gap: .9rem; } /* Sprachleiste passt auch mit "Anleitungen" in eine Zeile */
 }
 
 /* Seitenwechsel innerhalb der Website weich ueberblenden statt hart umschalten (Chrome/Edge). */
