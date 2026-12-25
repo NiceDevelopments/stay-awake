@@ -110,7 +110,7 @@ def guide_by_id(code: str, gid: str) -> dict | None:
 
 
 def play_url(code: str) -> str:
-    return f"https://play.google.com/store/apps/details?id={PLAY_ID}&hl={PLAY_HL[code]}"
+    return f"https://play.google.com/store/apps/details?id={PLAY_ID}&hl={PLAY_HL[code]}&referrer=utm_source%3Dwebsite%26utm_campaign%3D{code}"
 
 
 # ---------------------------------------------------------------- Bausteine
@@ -515,6 +515,7 @@ def guide_page(code: str, g: dict) -> str:
       {share_button(code, g['h1'], abs_url(path))}
       <h2>{e(u['more_guides'])}</h2>
       <ul class="related">{others}</ul>
+      <aside class="app-box slim"><div class="app-box__text"><p class="kicker">{e(u['with_app'])}</p><p>{inline(c['guides_index']['app'])}</p>{play_badge(code)}</div></aside>
     </div>
   </article>
 </main>
